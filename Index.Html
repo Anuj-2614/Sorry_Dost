@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Chudail ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff5fa2,#a855f7,#6d28d9,#ff7eb3);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+font-family:Arial,sans-serif;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+h1{
+font-size:clamp(50px,10vw,120px);
+color:#fff;
+text-transform:uppercase;
+animation:float 4s ease-in-out infinite;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff8fd1,
+0 0 40px #ff5fa2,
+0 0 80px #ff5fa2,
+6px 6px 0 rgba(0,0,0,.25);
+}
+
+.subtitle{
+margin-top:20px;
+color:white;
+font-size:22px;
+opacity:.9;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0) rotateX(0deg)}
+50%{transform:translateY(-15px) rotateX(10deg)}
+}
+
+.heart{
+position:absolute;
+color:#fff;
+animation:rise linear infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+from{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{opacity:1}
+to{
+transform:translateY(-120px) scale(1.4);
+opacity:0;
+}
+}
+
+.bigheart{
+font-size:90px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.2)}
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+top:0;left:0;
+overflow:hidden;
+}
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+<h1>Sorry Dost not Chudail ❤️</h1>
+<div class="bigheart">💖</div>
+<div class="subtitle">You are angry... but still special ✨</div>
+</div>
+
+<script>
+for(let i=0;i<70;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*2+'s';
+document.getElementById('stars').appendChild(s);
+}
+
+for(let i=0;i<40;i++){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML=['💖','💕','❤️','💘'][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(20+Math.random()*40)+'px';
+h.style.animationDuration=(5+Math.random()*8)+'s';
+h.style.animationDelay=Math.random()*8+'s';
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
